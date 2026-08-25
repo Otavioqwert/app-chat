@@ -3,22 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-  <title>Chat App - Pseudocódigo</title>
+  <title>Chat App</title>
 
   <!-- PWA Manifest -->
   <link rel="manifest" href="/manifest.json" />
-
-  <!-- Meta tags para PWA -->
   <meta name="theme-color" content="#404040" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Chat App" />
 
-  <!-- Favicon (opcional) -->
   <link rel="icon" type="image/png" href="/icons/icon-96.png" />
   <link rel="apple-touch-icon" href="/icons/icon-192.png" />
 
-  <!-- Bibliotecas -->
+  <!-- Marked (opcional, usado pelo MarkdownRenderer) -->
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 <body>
@@ -26,7 +23,7 @@
     <!-- Lista de conversas -->
     <div id="scrollList"></div>
 
-    <!-- Área principal -->
+    <!-- Área principal do chat -->
     <div id="chatArea">
       <div id="messageHistory"></div>
 
@@ -45,7 +42,7 @@
       </div>
     </div>
 
-    <!-- Barra superior esquerda: chat+ e busca -->
+    <!-- Barra superior esquerda -->
     <div id="topLeftBar">
       <button id="chatPlusButton" title="Novo chat">+</button>
       <div id="searchContainer">
@@ -61,91 +58,132 @@
       <div id="modelDropdown"></div>
     </div>
 
-    <!-- Barra de ferramentas (engrenagem + instalação) -->
+    <!-- Barra de ferramentas -->
     <div id="toolbar">
       <span class="gear-icon" id="gearButton" title="Configurações">⚙️</span>
+      <!-- Badge de perfil ativo será inserido dinamicamente pelo BA.js -->
     </div>
 
-    <!-- Modal de configurações -->
+    <!-- Modal de configurações (com suporte a SHA-256) -->
     <div class="modal-overlay" id="configModal">
       <div class="modal-content">
         <span class="modal-close" id="modalClose">&times;</span>
-        <h2>Configurações</h2>
+        <h2>⚙️ Configurações</h2>
+
         <div class="config-grid">
+          <!-- Tokens -->
           <div class="config-item">
             <label for="cfgTokens">Tokens (máx.)</label>
-            <input type="number" id="cfgTokens" value="2048" min="1" max="8192" />
+            <input type="number" id="cfgTokens" value="8192" min="1" />
           </div>
-          <div class="config-item">
-            <label for="cfgKey">Chave API (OpenRouter)</label>
+
+          <!-- Chave API COM SEGURANÇA SHA-256 -->
+          <div class="config-item full-width">
+            <label for="cfgKey">🔑 Chave API (OpenRouter)</label>
             <div style="display: flex; align-items: center; gap: 8px;">
-              <input type="text" id="cfgKey" placeholder="sk-or-v1-..." style="flex:1;" />
-              <span id="keyStatus" style="font-size:18px;"></span>
-              <button id="clearKeyBtn" style="background:none; border:none; color:#ff6b6b; font-size:18px; cursor:pointer; display:none;" title="Remover chave da sessão">✕</button>
+              <input
+                type="password"
+                id="cfgKey"
+                placeholder="sk-or-v1-..."
+                style="flex:1; font-family: monospace;"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <span id="keyStatus" style="font-size:20px; min-width:30px; text-align:center;" title="Status da chave">❌</span>
+              <button
+                id="clearKeyBtn"
+                style="
+                  background: rgba(255,68,68,0.15);
+                  border: 1px solid #ff4444;
+                  border-radius: 4px;
+                  color: #ff4444;
+                  font-size: 18px;
+                  cursor: pointer;
+                  display: none;
+                  padding: 4px 10px;
+                  transition: all 0.2s;
+                "
+                title="Remover chave da sessão"
+                onmouseover="this.style.background='rgba(255,68,68,0.3)'"
+                onmouseout="this.style.background='rgba(255,68,68,0.15)'"
+              >
+                ✕
+              </button>
             </div>
-            <span class="hint"><a href="https://openrouter.ai/keys" target="_blank">Obter chave</a></span>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px;">
+              <span class="hint">
+                <a href="https://openrouter.ai/keys" target="_blank">🔗 Obter chave</a>
+              </span>
+              <span style="font-size: 11px; color: #666; display: flex; align-items: center; gap: 4px;">
+                <span style="color: #4caf50;">🔒</span>
+                <span>Hash SHA-256 no localStorage</span>
+              </span>
+            </div>
+            <div id="keyHashDisplay" style="
+              font-size: 11px;
+              color: #555;
+              margin-top: 4px;
+              font-family: monospace;
+              background: #1a1a1a;
+              padding: 2px 8px;
+              border-radius: 3px;
+              display: none;
+              word-break: break-all;
+            "></div>
           </div>
+
+          <!-- Temperatura -->
           <div class="config-item">
-            <label for="cfgTemp">Temperatura</label>
+            <label for="cfgTemp">🌡️ Temperatura</label>
             <input type="number" id="cfgTemp" value="0.7" step="0.01" min="0" max="2" />
           </div>
+
+          <!-- Top P -->
           <div class="config-item">
-            <label for="cfgTopP">Top P</label>
+            <label for="cfgTopP">🎯 Top P</label>
             <input type="number" id="cfgTopP" value="1.0" step="0.01" min="0" max="1" />
           </div>
+
+          <!-- Min K -->
           <div class="config-item">
-            <label for="cfgMinK">Min K</label>
+            <label for="cfgMinK">📉 Min K</label>
             <input type="number" id="cfgMinK" value="1" min="0" />
           </div>
+
+          <!-- Max K -->
           <div class="config-item">
-            <label for="cfgMaxK">Max K</label>
+            <label for="cfgMaxK">📈 Max K</label>
             <input type="number" id="cfgMaxK" value="50" min="1" />
           </div>
+
+          <!-- Min P -->
           <div class="config-item">
-            <label for="cfgMinP">Min P</label>
+            <label for="cfgMinP">📉 Min P</label>
             <input type="number" id="cfgMinP" value="0.0" step="0.01" min="0" max="1" />
           </div>
+
+          <!-- Max P -->
           <div class="config-item">
-            <label for="cfgMaxP">Max P</label>
+            <label for="cfgMaxP">📈 Max P</label>
             <input type="number" id="cfgMaxP" value="1.0" step="0.01" min="0" max="1" />
           </div>
+
+          <!-- Máx. mensagens no histórico -->
           <div class="config-item">
-            <label for="cfgMaxHistory">Máx. mensagens no histórico</label>
-            <input type="number" id="cfgMaxHistory" value="20" min="1" />
+            <label for="cfgMaxHistory">📝 Máx. histórico</label>
+            <input type="number" id="cfgMaxHistory" value="20" min="1" max="100" />
           </div>
+
+          <!-- Tempo máximo -->
           <div class="config-item">
-            <label for="cfgMemoryType">Lembrar quantidade</label>
-            <select id="cfgMemoryType">
-              <option value="palavras">Palavras</option>
-              <option value="tokens">Tokens</option>
-            </select>
-          </div>
-          <div class="config-item">
-            <label for="cfgTimeout">Tempo máximo (segundos)</label>
+            <label for="cfgTimeout">⏱️ Timeout (seg)</label>
             <input type="number" id="cfgTimeout" value="300" min="10" step="5" />
           </div>
-          <div class="config-item checkbox-group full-width">
-            <label>Word of Bag:</label>
-            <label><input type="checkbox" id="wobVerbo" checked /> Verbo</label>
-            <label><input type="checkbox" id="wobSubjetivo" checked /> Subjetivo</label>
-            <label><input type="checkbox" id="wobAdjetivo" checked /> Adjetivo</label>
-            <label><input type="checkbox" id="wobAdverbo" checked /> Adverbo</label>
-          </div>
-          <div class="config-item">
-            <label for="cfgTextOrder">Ordem do texto</label>
-            <select id="cfgTextOrder">
-              <option value="cronologica">Cronológica</option>
-              <option value="reversa">Reversa</option>
-              <option value="aleatoria">Aleatória</option>
-            </select>
-          </div>
-          <div class="config-item checkbox-group">
-            <label><input type="checkbox" id="cfgRAG" /> RAG rápida</label>
-          </div>
         </div>
+
         <div class="modal-actions">
           <button id="configCancel">Cancelar</button>
-          <button class="primary" id="configSave">Salvar</button>
+          <button class="primary" id="configSave">💾 Salvar</button>
         </div>
       </div>
     </div>
@@ -154,6 +192,10 @@
     <div id="toastContainer"></div>
   </div>
 
-  <script type="module" src="js/app.js"></script>
+  <!-- 🐛 DEBUG SCRIPT (opcional, remova depois) -->
+  <script type="module" src="js/debug-agent.js"></script>
+
+  <!-- Entry point da aplicação refatorada -->
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

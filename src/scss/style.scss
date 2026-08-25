@@ -1,4 +1,4 @@
-// style.scss
+// src/scss/style.scss - Importação de todos os módulos
 @use 'variables';
 @use 'reset';
 @use 'layout';
@@ -7,3 +7,6 @@
 @use 'toolbar';
 @use 'modal';
 @use 'toasts';
+@use 'file-explorer';
+@use 'file-system';
+@use 'agent-ui';

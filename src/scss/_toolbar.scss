@@ -1,4 +1,4 @@
-// _toolbar.scss
+// src/scss/_toolbar.scss - Barra de ferramentas
 @use 'variables' as *;
 
 #toolbar {
@@ -13,11 +13,25 @@ align-items: center;
 gap: 12px;
 z-index: $z-toolbar;
 border: 1px solid $border-color;
+
 .gear-icon {
     font-size: 22px;
     cursor: pointer;
     color: $text-primary;
     transition: transform $transition-medium;
+
     &:hover { transform: rotate(60deg); }
+}
+
+#activeProfileBadge {
+font-size: 12px;
+color: #aaa;
+margin-left: 4px;
+cursor: pointer;
+transition: color $transition-fast;
+
+&:hover {
+    color: $text-primary;
+}
 }
 }

@@ -1,4 +1,4 @@
-// _modal.scss
+// src/scss/_modal.scss - Modal Styles (incluindo AgentConfig)
 @use 'variables' as *;
 
 .modal-overlay {
@@ -12,13 +12,15 @@
   z-index: $z-modal;
   justify-content: center;
   align-items: center;
+
   &.open { display: flex; }
 }
 
 .modal-content {
   background: $bg-secondary;
   width: 720px;
-  height: 480px;
+  max-height: 85vh;
+  height: auto;
   border-radius: $radius-large;
   padding: 25px 30px;
   color: $text-primary;
@@ -26,6 +28,7 @@
   box-shadow: 0 8px 24px rgba(0,0,0,0.8);
   overflow-y: auto;
   position: relative;
+
   h2 {
     margin-bottom: 15px;
     font-size: 22px;
@@ -42,6 +45,7 @@
   cursor: pointer;
   color: #aaa;
   transition: color $transition-fast;
+
   &:hover { color: $text-primary; }
 }
 
@@ -55,10 +59,12 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+
   label {
     font-size: 13px;
     color: #bbb;
   }
+
   input, select {
     background: $bg-dark;
     border: 1px solid $border-color;
@@ -66,22 +72,26 @@
     padding: 6px 10px;
     color: $text-primary;
     font-size: $font-base;
+
     &:focus {
       outline: none;
       border-color: #888;
     }
   }
+
   &.checkbox-group {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
+
     label {
       display: flex;
       align-items: center;
       gap: 4px;
       cursor: pointer;
     }
+
     input[type="checkbox"] {
       width: 16px;
       height: 16px;
@@ -89,14 +99,18 @@
       cursor: pointer;
     }
   }
+
   &.full-width { grid-column: 1 / -1; }
+
   .hint {
     font-size: 11px;
     color: #888;
     margin-top: 2px;
+
     a {
       color: $accent-blue;
       text-decoration: none;
+
       &:hover { text-decoration: underline; }
     }
   }
@@ -109,6 +123,7 @@
   gap: 12px;
   border-top: 1px solid #444;
   padding-top: 15px;
+
   button {
     background: $bg-black;
     color: $text-primary;
@@ -117,11 +132,140 @@
     padding: 8px 24px;
     cursor: pointer;
     transition: background $transition-fast;
+
     &:hover { background: #333; }
+
     &.primary {
       background: $accent-blue-dark;
       border-color: #4a8af4;
+
       &:hover { background: #2a5a8a; }
     }
   }
+}
+
+// ===== AGENT CONFIG MODAL =====
+#agentConfigModal {
+.config-card {
+  background: #1a1a1a;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+  border: 1px solid #2a2a2a;
+  transition: border-color 0.3s;
+
+  &:hover {
+    border-color: #555;
+  }
+
+  .config-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+
+    .config-card-title {
+      font-weight: bold;
+
+      &.rag { color: #4a8af4; }
+      &.main { color: #4caf50; }
+      &.code { color: #ffaa44; }
+    }
+
+    .config-card-model {
+      font-size: 11px;
+      color: #666;
+    }
+  }
+
+  .config-slider-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+
+    .slider-container {
+      label {
+        font-size: 11px;
+        color: #888;
+        display: block;
+        margin-bottom: 2px;
+      }
+
+      input[type="range"] {
+        width: 100%;
+        -webkit-appearance: none;
+        height: 4px;
+        background: #444;
+        border-radius: 2px;
+        outline: none;
+
+        &::-webkit-slider-thumb {
+          -webkit-appearance: none;
+          width: 14px;
+          height: 14px;
+          border-radius: 50%;
+          background: #4a8af4;
+          cursor: pointer;
+        }
+      }
+
+      .slider-value {
+        font-size: 11px;
+        color: #aaa;
+      }
+
+      input[type="number"] {
+        width: 100%;
+        background: #222;
+        border: 1px solid #444;
+        color: #eee;
+        border-radius: 4px;
+        padding: 4px 8px;
+        font-size: 12px;
+
+        &:focus {
+          outline: none;
+          border-color: #4a8af4;
+        }
+      }
+    }
+  }
+}
+
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  border-top: 1px solid #333;
+  padding-top: 12px;
+
+  .reset-btn {
+    padding: 8px 16px;
+    background: #2a2a2a;
+    border: 1px solid #555;
+    border-radius: 4px;
+    color: #aaa;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:hover {
+      background: #3a3a3a;
+      color: #eee;
+    }
+  }
+
+  .save-btn {
+    padding: 8px 24px;
+    background: #4a8af4;
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s;
+
+    &:hover {
+      background: #3a7ae4;
+    }
+  }
+}
 }

@@ -1,0 +1,13 @@
+{
+  "name": "chat-app",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node src/scripts/build-opensub.js",
+    "test": "node src/scripts/test-mega.js"
+  },
+  "dependencies": {
+    "msgpack-lite": "^0.1.26",
+    "stream-json": "^1.8.0"
+  }
+}

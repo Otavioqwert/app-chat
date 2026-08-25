@@ -1,4 +1,4 @@
-// _toasts.scss
+// src/scss/_toasts.scss - Toast notifications
 @use 'variables' as *;
 
 #toastContainer {
@@ -27,8 +27,10 @@ pointer-events: none;
   display: flex;
   align-items: center;
   gap: 10px;
+
   .toast-icon { font-size: 20px; flex-shrink: 0; }
   .toast-msg { flex: 1; }
+
   .toast-close {
     background: none;
     border: none;
@@ -36,6 +38,7 @@ pointer-events: none;
     font-size: 18px;
     cursor: pointer;
     padding: 0 4px;
+
     &:hover { color: $text-primary; }
   }
 }

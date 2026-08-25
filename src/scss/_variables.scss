@@ -1,4 +1,6 @@
-// _variables.scss
+// src/scss/_variables.scss - Variáveis globais
+
+// ===== CORES =====
 $bg-primary: #404040;
 $bg-secondary: #2a2a2a;
 $bg-dark: #1a1a1a;
@@ -6,27 +8,30 @@ $bg-black: #000;
 $text-primary: #fff;
 $text-secondary: #ccc;
 $border-color: #555;
-$border-light: #666;
 $accent-blue: #8ab4f8;
 $accent-blue-dark: #1a4a7a;
 $error-red: #ff4444;
 $success-green: #4caf50;
 
+// ===== ESPAÇAMENTO =====
 $padding-base: 20px;
 $padding-small: 10px;
-$gap-base: 10px;
 
+// ===== BORDAS =====
 $radius-base: 5px;
 $radius-large: 12px;
 $radius-round: 50%;
 
+// ===== FONTES =====
 $font-base: 14px;
 $font-large: 16px;
 $font-small: 12px;
 
+// ===== TRANSIÇÕES =====
 $transition-fast: 0.2s;
 $transition-medium: 0.3s;
 
+// ===== Z-INDEX =====
 $z-base: 1;
 $z-toolbar: 10;
 $z-selector: 20;
