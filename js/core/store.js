@@ -1,40 +1,33 @@
-// core/store.js - gerenciador de estado persistente
-
-const prefix = 'chat_app_';
+// core/store.js - Persistência
+const PREFIX = 'chat_app_';
 
 export const store = {
-    // salva
     save(key, data) {
         try {
-            localStorage.setItem(prefix + key, JSON.stringify(data));
+            localStorage.setItem(PREFIX + key, JSON.stringify(data));
         } catch (e) {
-            console.warn('não foi possível salvar:', key, e);
+            console.warn(`[Store] Erro ao salvar ${key}:`, e);
         }
     },
 
-    // carrega
     load(key, fallback = null) {
         try {
-            const raw = localStorage.getItem(prefix + key);
+            const raw = localStorage.getItem(PREFIX + key);
             return raw ? JSON.parse(raw) : fallback;
         } catch (e) {
-            console.warn('não foi possível carregar:', key, e);
+            console.warn(`[Store] Erro ao carregar ${key}:`, e);
             return fallback;
         }
     },
 
-    // remove
     remove(key) {
-        localStorage.removeItem(prefix + key);
+        localStorage.removeItem(PREFIX + key);
     },
 
-    // limpa tudo (cuidado)
     clear() {
         const keys = Object.keys(localStorage);
         for (const k of keys) {
-            if (k.startsWith(prefix)) localStorage.removeItem(k);
+            if (k.startsWith(PREFIX)) localStorage.removeItem(k);
         }
     }
 };
-
-export default store;
