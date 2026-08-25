@@ -1,80 +1,56 @@
-// core/app.js - aplicação principal (tudo em minúsculo)
+// core/app.js
+import { EventBus } from './eventbus.js';
 
-import { store } from './store.js';
-import { plugin } from './plugin.js';
-
-class app {
+class App extends EventBus {
     constructor() {
+        super();
         this.plugins = {};
-        this.state = store.load('app_state') || {};
-        this.events = {};
         this.ready = false;
+        this._services = {};
     }
 
-    // ===== registro de plugin =====
     register(plugin) {
         if (this.plugins[plugin.name]) {
-            console.warn(`plugin "${plugin.name}" já registrado, sobrescrevendo.`);
+            this.warn(`Plugin "${plugin.name}" já registrado, sobrescrevendo.`);
         }
+        plugin.setApp(this);
         this.plugins[plugin.name] = plugin;
-        plugin.app = this;
-        if (plugin.init) plugin.init();
         return this;
     }
 
-    // ===== obter plugin =====
     get(name) {
         return this.plugins[name] || null;
     }
 
-    // ===== estado =====
-    setState(key, value) {
-        this.state[key] = value;
-        store.save('app_state', this.state);
-        this.emit('state:change', { key, value });
-    }
-
-    getState(key) {
-        return this.state[key];
-    }
-
-    // ===== eventos =====
-    on(event, callback) {
-        if (!this.events[event]) this.events[event] = [];
-        this.events[event].push(callback);
+    inject(name, service) {
+        this._services[name] = service;
         return this;
     }
 
-    off(event, callback) {
-        if (!this.events[event]) return;
-        this.events[event] = this.events[event].filter(cb => cb !== callback);
-        return this;
+    getService(name) {
+        return this._services[name];
     }
 
-    emit(event, data) {
-        if (!this.events[event]) return;
-        for (const cb of this.events[event]) {
-            try { cb(data); } catch (e) { console.error(`erro no evento ${event}:`, e); }
-        }
-    }
-
-    // ===== inicialização =====
     async start() {
-        for (const name in this.plugins) {
+        const names = Object.keys(this.plugins);
+        for (const name of names) {
             const p = this.plugins[name];
-            if (p.start) {
-                try { await p.start(); }
-                catch (e) { console.error(`erro ao iniciar plugin ${name}:`, e); }
-            }
+            await p.init();
+        }
+        for (const name of names) {
+            const p = this.plugins[name];
+            await p.start();
         }
         this.ready = true;
         this.emit('app:ready');
-        console.log('✅ app iniciado com plugins:', Object.keys(this.plugins));
+        this.log('✅ App iniciado com plugins:', names.join(', '));
         return this;
     }
+
+    log(...args) { console.log('[App]', ...args); }
+    warn(...args) { console.warn('[App]', ...args); }
+    error(...args) { console.error('[App]', ...args); }
 }
 
-// singleton
-const appInstance = new app();
-export default appInstance;
-export { app };
+const app = new App();
+export default app;
